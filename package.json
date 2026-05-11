@@ -13,7 +13,9 @@
     "next-nprogress-bar": "^2.4.7",
     "next-progress": "^2.3.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-stars": "^2.2.5",
+    "zustand": "^5.0.13"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
