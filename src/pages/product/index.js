@@ -3,22 +3,24 @@ import Error from "../_error";
 
 export async function getServerSideProps() {
     try {
-        const res = await fetch("https://dummyjson.com/product");
+        const res = await fetch("http://localhost:3000/api/product");
 
-        if(!res.ok){
-            return {props:{errorcode:res.status}}
+        if (!res.ok) {
+            return { props: { errorcode: res.status } };
         }
 
         const data = await res.json();
-        const products = data.products
         return {
-            props:{products}
-        }
-    }
+            props: { products: data.products || [] }
+        };
+    } 
     catch (error) {
-        console.error(error.message)
+        console.error("Fetch error:", error.message);
+
+        return { props: { errorcode: 500 } };
     }
 }
+
 
 export default function Productlist({products, errorcode}) {
     if(errorcode){
