@@ -38,7 +38,7 @@ const useCartStore = create(
             },
 
             removeItem: async (id) => {
-                
+
                 try {
                     await fetch("/api/cart", {
                         method: "DELETE",
@@ -49,14 +49,28 @@ const useCartStore = create(
                     });
                 } catch (error) {
                     console.error("Failed to remove item:", error);
-                    
+
                 }
                 set((state) => ({
                     cart: state.cart.filter((item) => item.id !== id),
                 }));
             },
 
-            decreaseItem: (productId) => {
+            decreaseItem: async(productId) => {
+
+                try {
+                    await fetch("/api/cart", {
+                        method: "DELETE",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ id:productId }),
+                    });
+                } catch (error) {
+                    console.error("Failed to remove item:", error);
+
+                }
+
                 set((state) => ({
                     cart: Array.isArray(state.cart)
                         ? state.cart

@@ -7,7 +7,12 @@ export default async function handler(req, res) {
 
   if (req.method === "POST") {
     const body = req.body;
-    cart.push(body);
+    const exists = cart.find(item => item.id === body.id);
+
+    if (!exists) {
+      cart.push(body);
+    }
+
     return res.status(200).json({ message: "Item Added", cart });
   }
 
@@ -20,3 +25,4 @@ export default async function handler(req, res) {
   res.setHeader("Allow", ["GET", "POST", "DELETE"]);
   return res.status(405).end(`Method ${req.method} Not Allowed`);
 }
+
