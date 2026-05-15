@@ -608,7 +608,7 @@ export default function handler(req, res) {
                 "thumbnail": "https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp"
             }
         ],
-    };
+    }
 
     if (req.method === 'GET') {
         res.status(200).json(products);

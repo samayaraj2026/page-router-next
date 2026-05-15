@@ -4,52 +4,53 @@ import useCartStore from "@/store/useCartStore";
 
 export default function ProductCard({ product }) {
     const addItem = useCartStore((state) => state.addItem)
-    const decreaseItem = useCartStore((state)=>state.decreaseItem)
+    const decreaseItem = useCartStore((state) => state.decreaseItem)
     const cart = useCartStore((state) => state.cart)
 
     const cartItem = cart.find(item => item.id === product.id)
     const quantity = cartItem ? cartItem.quantity : 0;
 
     return (
-        <div className="flex-1 min-w-[250px] max-w-sm">
-            <div className="bg-white h-[400px] p-6 rounded-2xl border-2 border-gray-400 shadow-sm hover:shadow-lg transition-shadow duration-300 ease-in-out">
-                <img src={product?.thumbnail} alt="" width={200} className="flex justify-center" />
-                <p className="text-lg font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                    <strong>Product Name:</strong> {product?.title}
-                </p>
-                <p className="text-lg font-bold text-gray-700 mt-2">
-                    <strong>Product Price: $</strong>{product?.price}
-                </p>
-                <div className="flex gap-5">
-                    <Link href={`/product/${product.id}`} className="block group">
-                        <button className="text-sm text-white font-semibold mt-4 bg-green-500 w-[130px] p-1 px-2 rounded-lg cursor-pointer">View Product →</button>
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden flex flex-col">
+            <div className="p-4 flex justify-center bg-gray-50">
+                <img
+                    src={product?.thumbnail}
+                    alt={product?.title}
+                    className="h-40 w-full object-contain"
+                />
+            </div>
+            <div className="p-4 flex flex-col flexb-1 justify-between gap-3">
+                <div>
+                    <p className="text-sm font-semibold text-gray-800 line-clamp-2 leading-snug">{product?.title}</p>
+                    <p className="text-base font-bold text-gray-700 mt-1">${product?.price}</p>
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                    <Link href={`/product/${product.id}`}>
+                        <button className="text-xs text-white font-semibold bg-green-500 hover:bg-green-600 px-3 py-1.5 rounded-lg transition">
+                            View →
+                        </button>
                     </Link>
-                    <div>
-                        {quantity === 0 ? (
+
+                    {quantity === 0 ? (
+                        <button
+                            onClick={() => addItem(product)}
+                            className="text-xs text-white font-semibold bg-yellow-500 hover:bg-yellow-600 px-3 py-1.5 rounded-lg transition"
+                        >
+                            Add to Cart
+                        </button>
+                    ) : (
+                        <div className="flex items-center bg-gray-100 border border-gray-200 rounded-lg px-1 py-0.5 gap-1">
+                            <button
+                                onClick={() => decreaseItem(product.id)}
+                                className="bg-white text-orange-500 w-7 h-7 rounded-md shadow text-base font-bold flex items-center justify-center"
+                            >−</button>
+                            <span className="w-5 text-center text-sm font-semibold">{quantity}</span>
                             <button
                                 onClick={() => addItem(product)}
-                                className="text-sm text-white font-semibold mt-4 bg-yellow-500 w-[130px] p-1 px-2 rounded-lg cursor-pointer"
-                            >
-                                Add to Cart
-                            </button>
-                        ) : (
-                            <div className="flex items-center justify-between text-sm font-semibold bg-gray-100 w-[130px] p-1 rounded-lg border border-gray-200 mt-3">
-                                <button
-                                    onClick={() => decreaseItem(product.id)}
-                                    className="bg-white text-orange-500 px-3 py-1 rounded-md shadow"
-                                >
-                                    -
-                                </button>
-                                <span className="text-gray-800">{quantity}</span>
-                                <button
-                                    onClick={() => addItem(product)}
-                                    className="bg-white text-orange-500 px-3 py-1 rounded-md shadow"
-                                >
-                                    +
-                                </button>
-                            </div>
-                        )}
-                    </div>
+                                className="bg-white text-orange-500 w-7 h-7 rounded-md shadow text-base font-bold flex items-center justify-center"
+                            >+</button>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
