@@ -1,8 +1,8 @@
+'use client';
 import useCartStore from '@/store/useCartStore';
 import Link from 'next/link';
 import BackButton from '@/component/BackButton';
 import ReactStars from 'react-stars';
-
 
 export default function Cart() {
     const { cart, removeItem, addItem, decreaseItem } = useCartStore();
@@ -59,7 +59,12 @@ export default function Cart() {
                                                 <span className="text-gray-800">{item.quantity}</span>
                                                 <button onClick={() => addItem(item)} className="bg-white text-orange-500 px-3 py-1 rounded-md shadow">+</button>
                                             </div>
-
+                                            <p className="mt-2 text-sm text-gray-700 line-clamp-2">
+                                                {item?.shippingInformation}
+                                            </p>
+                                            <p className="mt-2 text-sm text-gray-700 line-clamp-2">
+                                                {item?.warrantyInformation}
+                                            </p>
                                             <p className="text-lg font-bold text-green-600 mt-3">
                                                 ${(item.price * item.quantity).toFixed(2)}
                                             </p>
@@ -88,9 +93,11 @@ export default function Cart() {
                                     <span>${totalAmount.toFixed(2)}</span>
                                 </div>
                             </div>
-                            <button className="w-full mt-6 bg-orange-500 text-white font-bold py-3 rounded-lg uppercase hover:bg-orange-600 transition" onClick={() => alert('Proceeding to Checkout')}>
-                                Place Order
-                            </button>
+                            <Link href="/checkout">
+                                <button className="w-full mt-6 bg-orange-500 text-white font-bold py-3 rounded-lg uppercase hover:bg-orange-600 transition">
+                                    Place Order
+                                </button>
+                            </Link>
                         </div>
                     )}
                 </div>
@@ -98,3 +105,4 @@ export default function Cart() {
         </>
     );
 }
+

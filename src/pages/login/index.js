@@ -1,72 +1,99 @@
 "use client";
-import Link from 'next/link';
-import React from 'react';
+
+import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import Link from "next/link";
 
-export default function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+export default function LoginPage() {
     const router = useRouter();
+    const [form, setForm] = useState({ email: "", password: "" });
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    const res = await signIn("credentials", {
-      email,
-      password,
-      redirect: false, 
-    });
+    const handleChange = (e) =>
+        setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-    if (res.error) {
-      alert("Invalid Credentials!");
-    } else {
-      router.push("/cart");
-    }
-  };
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setError("");
+
+        const result = await signIn("credentials", {
+            redirect: false,
+            email: form.email,
+            password: form.password,
+        });
+
+        setLoading(false);
+
+        if (result?.error) {
+            setError("Invalid email or password. Try admin@example.com / admin123");
+        } else {
+            router.push("/");
+        }
+    };
 
     return (
-        <main className="bg-gray-50 px-4 md:px-8">
-            <div className="min-h-screen flex flex-col items-center justify-center">
-                <div className="max-w-md w-full">
-                    <a href="#"><img src="https://readymadeui.com/logo-alt.svg" alt="logo"
-                        className="w-14 min-h-14 mb-8 mx-auto block" />
-                    </a>
+        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
 
-                    <div
-                        className="p-6 rounded-lg bg-white border border-slate-300 shadow-xs md:p-8">
-                        <h1 className="text-slate-900 text-center text-3xl font-bold">Sign in</h1>
-
-                        <form className="space-y-6 mt-10" onSubmit={handleSubmit}>
-                            <div>
-                                <label htmlFor="email"
-                                    className="mb-2 text-slate-900 font-medium text-sm inline-block">Email</label>
-                                <input type="email" id="email" name="email" placeholder="john@readymadeui.com" required value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    className="px-3 py-2.5 text-sm text-slate-900 rounded-md bg-white w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600" />
-                            </div>
-                            <div>
-                                <label htmlFor="password"
-                                    className="mb-2 text-slate-900 font-medium text-sm inline-block">Password</label>
-                                <input type="password" id="password" name="password" placeholder="••••••••" required value={password} onChange={(e) => setPassword(e.target.value)} 
-                                    className="px-3 py-2.5 text-sm text-slate-900 rounded-md bg-white w-full outline-1 -outline-offset-1 outline-slate-300 focus:outline-2 focus:-outline-offset-2 focus:outline-blue-600" />
-                            </div>
-
-                            <button type="submit"
-                                className="w-full py-2 px-3.5 text-sm rounded-md font-semibold cursor-pointer tracking-wide text-white border border-blue-600 bg-blue-600 hover:bg-blue-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
-                                Sign in</button>
-
-                            <div className="text-slate-900 text-sm text-center">Don't have an account? <Link href="/"
-                                className="text-blue-700 hover:underline ml-1 font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded">Go to Home page</Link>
-                            </div>
-                        </form>
-                    </div>
+                <div className="text-center mb-8">
+                    <h1 className="text-3xl font-bold text-gray-900">Welcome back</h1>
+                    <p className="text-gray-500 mt-2 text-sm">Sign in to your account</p>
                 </div>
+
+                {error && (
+                    <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg p-3 mb-4 text-sm">
+                        {error}
+                    </div>
+                )}
+
+                <div className="space-y-5">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Email Address
+                        </label>
+                        <input
+                            type="email"
+                            name="email"
+                            value={form.email}
+                            onChange={handleChange}
+                            placeholder="you@example.com"
+                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm transition"
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Password
+                        </label>
+                        <input
+                            type="password"
+                            name="password"
+                            value={form.password}
+                            onChange={handleChange}
+                            placeholder="••••••••"
+                            className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm transition"
+                        />
+                    </div>
+
+                    <button
+                        onClick={handleSubmit}
+                        disabled={loading}
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-semibold py-2.5 rounded-lg transition duration-200 text-sm"
+                    >
+                        {loading ? "Signing in..." : "Sign In"}
+                    </button>
+                </div>
+
+                <p className="text-center text-sm text-gray-500 mt-6">
+                    Don&apos;t have an account?{" "}
+                    <Link href="/" className="text-indigo-600 hover:underline font-medium">
+                        Back to Home
+                    </Link>
+                </p>
             </div>
-        </main>
+        </div>
     );
 }
-
-
-
