@@ -1,6 +1,6 @@
-import "@/styles/globals.css";
-import Navbar from "@/component/Navbar";
-import Footer from "@/component/Footer";
+import "../styles/globals.css"
+import Navbar from "../component/Navbar";
+import Footer from "../component/Footer";
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { SessionProvider } from "next-auth/react";

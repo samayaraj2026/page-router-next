@@ -1,4 +1,4 @@
-import BackButton from "@/component/BackButton";
+import BackButton from "../../component/BackButton";
 import ReactStars from "react-stars";
 
 export async function getServerSideProps(context) {

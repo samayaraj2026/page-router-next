@@ -1,7 +1,7 @@
 'use client';
-import useCartStore from '@/store/useCartStore';
+import useCartStore from '../../store/useCartStore';
 import Link from 'next/link';
-import BackButton from '@/component/BackButton';
+import BackButton from '../../component/BackButton';
 import ReactStars from 'react-stars';
 
 export default function Cart() {

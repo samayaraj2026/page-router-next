@@ -1,9 +1,9 @@
 "use client";
 
 import { useSession } from "next-auth/react";
-import useCartStore from "@/store/useCartStore";
+import useCartStore from "../../store/useCartStore";
 import Link from "next/link";
-import BackButton from "@/component/BackButton";
+import BackButton from "../../component/BackButton";
 
 export default function Dashboard() {
   const { data: session } = useSession();

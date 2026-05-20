@@ -1,4 +1,4 @@
-import ProductCard from "@/component/ProductCard"
+import ProductCard from "../../component/ProductCard";
 import Error from "../_error";
 
 export async function getServerSideProps() {
