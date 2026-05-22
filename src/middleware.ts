@@ -7,5 +7,5 @@ export default withAuth({
 });
 
 export const config = {
-  matcher: ["/cart", "/checkout/:path*"],
+  matcher: ["/cart", "/checkout/:path*", "/order"],
 };

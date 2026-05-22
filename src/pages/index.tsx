@@ -15,7 +15,6 @@ const geistMono = Geist_Mono({
 export default function Home() {
   return (
     <div className="min-h-screen">
-
       <section className="px-4 sm:px-6 lg:px-10 py-10 md:py-16">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8 items-center justify-between">
           <div className="flex-1 text-center md:text-left">
@@ -29,13 +28,13 @@ export default function Home() {
             </h1>
             <h2 className="text-2xl sm:text-4xl font-bold mt-2">Promo Code</h2>
           </div>
-          <div className="flex-1 text-center md:text-left max-w-sm">
+          <div className="flex-1 text-center md:text-left max-w-sm w-full">
             <p className="text-base sm:text-lg text-gray-600">
-              This year, our new summer collection will shelter you from the harsh
-              elements of a world that inspires you to be your best self.
+              This year, our new summer collection will shelter you from the harsh elements
+              of a world that inspires you to be your best self.
             </p>
             <Link href="/product">
-              <button className="cursor-pointer px-5 py-2.5 mt-5 bg-red-400 hover:bg-red-500 rounded-xl text-white font-semibold transition">
+              <button className="cursor-pointer px-6 py-3 mt-5 bg-red-400 hover:bg-red-500 active:bg-red-600 rounded-xl text-white font-semibold transition w-full sm:w-auto">
                 Shop Now
               </button>
             </Link>
@@ -45,7 +44,6 @@ export default function Home() {
 
       <section className="px-4 sm:px-6 lg:px-10 pb-16">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
-
           <div className="flex-1 bg-[#fdf5ed] rounded-2xl p-6 sm:p-8">
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="flex-1">
@@ -67,11 +65,13 @@ export default function Home() {
                     <img src="/right-up.png" width={26} className="border rounded-full p-0.5" alt="arrow" />
                   </div>
                 </Link>
-                <div className="flex items-center gap-3 mt-8 text-lg">
+                <div className="flex items-center gap-3 mt-8">
                   <p className="text-sm font-medium">Follow Us:</p>
-                  <span className="border-2 p-1.5 rounded-full bg-white cursor-pointer hover:bg-gray-100 transition"><i className="fa fa-twitter" /></span>
-                  <span className="border-2 p-1.5 rounded-full bg-white cursor-pointer hover:bg-gray-100 transition"><i className="fa fa-instagram" /></span>
-                  <span className="border-2 p-1.5 rounded-full bg-white cursor-pointer hover:bg-gray-100 transition"><i className="fa fa-linkedin-square" /></span>
+                  {["fa-twitter","fa-instagram","fa-linkedin-square"].map((icon) => (
+                    <span key={icon} className="border-2 p-1.5 rounded-full bg-white cursor-pointer hover:bg-gray-100 transition">
+                      <i className={`fa ${icon}`} />
+                    </span>
+                  ))}
                   <span className="border-2 p-1.5 rounded-full bg-white cursor-pointer hover:bg-gray-100 transition">&#x266B;</span>
                 </div>
               </div>
@@ -80,6 +80,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+
 
           <div className="w-full lg:w-64 bg-gray-300 rounded-2xl overflow-hidden">
             <img src="/VR.jpg" className="w-full h-48 object-cover" alt="VR Headphone" />

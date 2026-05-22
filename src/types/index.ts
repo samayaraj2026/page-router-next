@@ -85,7 +85,7 @@ declare module "next-auth" {
 }
 
 declare module "next-auth/jwt" {
-  interface JWT extends DefaultJWT {
+  interface jwt extends DefaultJWT {
     id?: string;
   }
 }

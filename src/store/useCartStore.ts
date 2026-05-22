@@ -1,4 +1,3 @@
-
 "use client";
 
 import { create, StateCreator } from "zustand";
@@ -7,6 +6,7 @@ import { CartItem, Product } from "../types";
 
 interface CartSlice {
   cart: CartItem[];
+  userCarts: Record<string, CartItem[]>;
   addItem: (product: Product) => Promise<void>;
   removeItem: (id: number) => Promise<void>;
   decreaseItem: (productId: number) => Promise<void>;
@@ -19,9 +19,7 @@ interface UserSlice {
   clearCartOnLogout: () => void;
 }
 
-
 type CartStore = CartSlice & UserSlice;
-
 
 const createCartSlice: StateCreator<
   CartStore,
@@ -30,6 +28,7 @@ const createCartSlice: StateCreator<
   CartSlice
 > = (set) => ({
   cart: [],
+  userCarts: {},
 
   addItem: async (product: Product) => {
     try {
@@ -44,16 +43,26 @@ const createCartSlice: StateCreator<
 
     set((state) => {
       const existing = state.cart.find((item) => item.id === product.id);
+      let newCart: CartItem[];
       if (existing) {
-        return {
-          cart: state.cart.map((item) =>
-            item.id === product.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          ),
-        };
+        newCart = state.cart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      } else {
+        newCart = [...state.cart, { ...product, quantity: 1 }];
       }
-      return { cart: [...state.cart, { ...product, quantity: 1 }] };
+
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId) {
+        updatedUserCarts[state.currentUserId] = newCart;
+      }
+
+      return {
+        cart: newCart,
+        userCarts: updatedUserCarts,
+      };
     });
   },
 
@@ -68,9 +77,17 @@ const createCartSlice: StateCreator<
       console.error("Remove item error:", err);
     }
 
-    set((state) => ({
-      cart: state.cart.filter((item) => item.id !== id),
-    }));
+    set((state) => {
+      const newCart = state.cart.filter((item) => item.id !== id);
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId) {
+        updatedUserCarts[state.currentUserId] = newCart;
+      }
+      return {
+        cart: newCart,
+        userCarts: updatedUserCarts,
+      };
+    });
   },
 
   decreaseItem: async (productId: number) => {
@@ -84,21 +101,39 @@ const createCartSlice: StateCreator<
       console.error("Decrease item error:", err);
     }
 
-    set((state) => ({
-      cart: state.cart
+    set((state) => {
+      const newCart = state.cart
         .map((item) =>
           item.id === productId
             ? { ...item, quantity: Math.max(0, item.quantity - 1) }
             : item
         )
-        .filter((item) => item.quantity > 0),
-    }));
+        .filter((item) => item.quantity > 0);
+
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId) {
+        updatedUserCarts[state.currentUserId] = newCart;
+      }
+      return {
+        cart: newCart,
+        userCarts: updatedUserCarts,
+      };
+    });
   },
 
-  clearItem: () => set({ cart: [], currentUserId: null }),
+  clearItem: () => {
+    set((state) => {
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId) {
+        updatedUserCarts[state.currentUserId] = [];
+      }
+      return {
+        cart: [],
+        userCarts: updatedUserCarts,
+      };
+    });
+  },
 });
-
-
 
 const createUserSlice: StateCreator<
   CartStore,
@@ -110,19 +145,33 @@ const createUserSlice: StateCreator<
 
   initCart: (userId: string) => {
     set((state) => {
-      if (state.currentUserId !== userId) {
-        return { cart: [], currentUserId: userId };
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId && state.currentUserId !== userId) {
+        updatedUserCarts[state.currentUserId] = state.cart;
       }
-      return { currentUserId: userId };
+      const newUserCart = updatedUserCarts[userId] || [];
+      return {
+        currentUserId: userId,
+        cart: newUserCart,
+        userCarts: updatedUserCarts,
+      };
     });
   },
 
   clearCartOnLogout: () => {
-    set({ cart: [], currentUserId: null });
+    set((state) => {
+      const updatedUserCarts = { ...state.userCarts };
+      if (state.currentUserId) {
+        updatedUserCarts[state.currentUserId] = state.cart;
+      }
+      return {
+        cart: [],
+        currentUserId: null,
+        userCarts: updatedUserCarts,
+      };
+    });
   },
 });
-
-
 
 const useCartStore = create<CartStore>()(
   persist(

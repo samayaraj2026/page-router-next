@@ -1,6 +1,4 @@
 
-"use client";
-
 import Link from "next/link";
 import useCartStore from "../store/useCartStore";
 import { Product } from "../types";
@@ -10,9 +8,9 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps): React.ReactElement {
-  const addItem     = useCartStore((state) => state.addItem);
-  const decreaseItem= useCartStore((state) => state.decreaseItem);
-  const cart        = useCartStore((state) => state.cart);
+  const addItem = useCartStore((state) => state.addItem);
+  const decreaseItem = useCartStore((state) => state.decreaseItem);
+  const cart = useCartStore((state) => state.cart);
 
   const cartItem = cart.find((item) => item.id === product.id);
   const quantity = cartItem ? cartItem.quantity : 0;

@@ -1,8 +1,6 @@
-"use client";
-
 import { useRouter } from 'next/navigation';
 
-export default function BackButton() {
+export default function BackButton(): React.ReactElement {
   const router = useRouter();
 
   return (
